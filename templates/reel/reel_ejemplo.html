@@ -1,0 +1,49 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Sora;font-weight:700;src:url(/home/claude/post/sora700.woff2)}
+@font-face{font-family:Figtree;font-weight:400;src:url(/home/claude/packs/fig400.woff2)}
+@font-face{font-family:Figtree;font-weight:600;src:url(/home/claude/post/fig600.woff2)}
+@font-face{font-family:Figtree;font-weight:700;src:url(/home/claude/post/fig700.woff2)}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#1B2A4A;font-family:Figtree,sans-serif;color:#fff}
+.scene{position:absolute;inset:0;padding:150px 80px 260px;display:flex;flex-direction:column;opacity:0}
+.hook{justify-content:center;gap:40px}
+.hook h1{font-family:Sora;font-size:96px;line-height:1.05;margin:0;letter-spacing:-2px}
+.hook p{font-size:44px;color:#C3D1E8;margin:0}
+.tag{align-self:flex-start;background:#2E6FDB;border-radius:999px;padding:14px 30px;font-weight:700;font-size:34px}
+.chat{gap:34px;padding-top:330px}
+.top{position:absolute;top:90px;left:80px;right:80px;display:flex;justify-content:space-between;font-size:34px;color:#8FB4F0;font-weight:700}
+.bub{border-radius:36px;padding:34px 40px;font-size:38px;line-height:1.4;max-width:860px}
+.me{align-self:flex-end;background:#2E6FDB;border-bottom-right-radius:8px}
+.ai{align-self:flex-start;background:#fff;color:#1B2A4A;border-bottom-left-radius:8px}
+.ai b{color:#2659B8}
+.lbl{font-size:28px;font-weight:700;color:#8FB4F0;margin-bottom:-22px}
+.lbl.r{align-self:flex-end}
+.cur{display:inline-block;width:4px;height:40px;background:#fff;vertical-align:-6px;margin-left:4px}
+.cta{justify-content:center;align-items:flex-start;gap:36px}
+.cta h2{font-family:Sora;font-size:84px;line-height:1.08;margin:0;letter-spacing:-1.5px}
+.cta p{font-size:42px;color:#C3D1E8;margin:0}
+.url{background:#fff;color:#1B2A4A;border-radius:24px;padding:26px 40px;font-family:Sora;font-size:52px}
+.brand{position:absolute;bottom:120px;left:80px;display:flex;align-items:center;gap:18px;font-family:Sora;font-size:40px}
+</style></head><body>
+<div class="scene hook" id="s1"><span class="tag">Para dueños de PyMEs</span><h1>Le pedí a la IA que arme el target 2027 de mi PyME</h1><p>y me lo bajó a trimestres 👇</p></div>
+<div class="scene chat" id="s2"><div class="top"><span>Chat con tu IA</span><span>Ejemplo</span></div>
+<div class="lbl r">Vos</div><div class="bub me" id="q"></div>
+<div class="lbl" id="ailbl" style="opacity:0">IA</div><div class="bub ai" id="a" style="opacity:0"></div></div>
+<div class="scene cta" id="s3"><span class="tag">Guía gratis</span><h2>Target 2027 en 3 prompts</h2><p>Fijá el objetivo, revisalo cada trimestre y corregí los desvíos a tiempo.</p><span class="url">neuronda.com.ar</span><p>Link en la bio · @neuronda.ia</p></div>
+<div class="brand"><svg width="64" height="64" viewBox="0 0 40 40"><rect width="40" height="40" rx="10" fill="#fff"/><path d="M6 22 C10 12, 14 12, 18 20 S26 28, 30 18 S34 14, 35 16" fill="none" stroke="#2E6FDB" stroke-width="2.4" stroke-linecap="round"/><circle cx="11" cy="15.5" r="2.6" fill="#1B2A4A"/><circle cx="22" cy="25" r="2.6" fill="#1B2A4A"/><circle cx="31" cy="16.5" r="2.6" fill="#1B2A4A"/></svg>Neuronda</div>
+<script>
+const Q="Este año vendí $480M con 22% de margen. Ayudame a fijar el target 2027: ventas, margen y resultado, de dónde sale el crecimiento y bajalo a 4 trimestres.";
+const A=["<b>Target 2027</b> (ejemplo con tus datos):","• Ventas: crecer 8% real por encima de la inflación","• Margen: de 22% a 24% revisando precios y mix","• Palancas: 1) 15 clientes nuevos 2) suba de ticket 3) recorte de costos ocultos","• Q1 20% · Q2 25% · Q3 25% · Q4 30% de las ventas del año","¿Armamos el presupuesto mensual?"];
+function op(id,v){document.getElementById(id).style.opacity=v}
+window.render=function(t){
+  const f=(a,b)=>Math.max(0,Math.min(1,(t-a)/(b-a)));
+  op('s1', t<3.2? f(0,0.4) : 1-f(3.2,3.6));
+  op('s2', t<3.4?0: t<15.2? f(3.4,3.8) : 1-f(15.2,15.6));
+  op('s3', f(15.4,15.9));
+  const n=Math.floor(Q.length*f(3.8,8.3));
+  document.getElementById('q').innerHTML=Q.slice(0,n)+(t<8.6?'<span class="cur"></span>':'');
+  const show=f(8.8,9.1); op('ailbl',show); op('a',show);
+  const k=Math.min(A.length,Math.floor((t-9.1)/0.95)+1);
+  document.getElementById('a').innerHTML = t<9.1? '…' : A.slice(0,Math.max(1,k)).join('<br>');
+};
+render(0);
+</script></body></html>
