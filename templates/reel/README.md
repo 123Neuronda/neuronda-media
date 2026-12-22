@@ -11,3 +11,6 @@ No usar logos ni la interfaz de ChatGPT/Claude/Gemini: la interfaz es genérica 
 
 ## Variante "Oficina de agentes"
 oficina_agentes.html: oficina con 6 agentes (caja, cobranzas, facturación, costos, presupuesto, reportes) con globos de estado y cierre a Neuronda Controlling. Para variar: cambiar agentes, mensajes (array A) y cierre. Usarla como formato recurrente, sin repetir los mismos mensajes.
+
+## Música
+render.py genera una pista original con music.py (sin samples de terceros) y la mezcla. Uso: python3 render.py <html> <mp4> 19 <semilla>. Cambiá la semilla (1, 2, 3…) para variar la progresión entre Reels.

@@ -1,8 +1,12 @@
 import subprocess, sys
 from playwright.sync_api import sync_playwright
 html, out, dur, fps = sys.argv[1], sys.argv[2], float(sys.argv[3]), 25
+seed = sys.argv[4] if len(sys.argv) > 4 else "1"
+import os
+music = out + ".music.wav"
+subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), "music.py"), music, str(dur), seed], check=True)
 ff = subprocess.Popen(["ffmpeg","-y","-loglevel","error","-f","image2pipe","-framerate",str(fps),"-i","-",
-    "-f","lavfi","-i","anullsrc=r=44100:cl=stereo","-shortest",
+    "-i",music,"-shortest",
     "-c:v","libx264","-preset","veryfast","-crf","20","-pix_fmt","yuv420p","-c:a","aac","-movflags","+faststart",out],
     stdin=subprocess.PIPE)
 with sync_playwright() as p:
@@ -14,4 +18,5 @@ with sync_playwright() as p:
         ff.stdin.write(pg.screenshot(type="jpeg", quality=88))
     b.close()
 ff.stdin.close(); ff.wait()
+os.remove(music)
 print(out)
