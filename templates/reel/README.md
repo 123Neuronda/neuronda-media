@@ -8,3 +8,6 @@ Para un Reel nuevo: copiar reel_ejemplo.html, cambiar textos del gancho, la cons
 
 Render: `python3 render.py /ruta/reel.html /ruta/salida.mp4 19` (necesita playwright + Chrome + ffmpeg).
 No usar logos ni la interfaz de ChatGPT/Claude/Gemini: la interfaz es genérica ("Chat con tu IA").
+
+## Variante "Oficina de agentes"
+oficina_agentes.html: oficina con 6 agentes (caja, cobranzas, facturación, costos, presupuesto, reportes) con globos de estado y cierre a Neuronda Controlling. Para variar: cambiar agentes, mensajes (array A) y cierre. Usarla como formato recurrente, sin repetir los mismos mensajes.

@@ -1,0 +1,82 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Sora;font-weight:700;src:url(/home/claude/post/sora700.woff2)}
+@font-face{font-family:Figtree;font-weight:400;src:url(/home/claude/packs/fig400.woff2)}
+@font-face{font-family:Figtree;font-weight:600;src:url(/home/claude/post/fig600.woff2)}
+@font-face{font-family:Figtree;font-weight:700;src:url(/home/claude/post/fig700.woff2)}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#1B2A4A;font-family:Figtree,sans-serif;color:#fff}
+.title{position:absolute;top:120px;left:60px;right:60px;text-align:center}
+.title .k{display:inline-block;background:#2E6FDB;border-radius:999px;padding:12px 30px;font-weight:700;font-size:34px}
+.title h1{font-family:Sora;font-size:76px;line-height:1.05;margin:26px 0 0;letter-spacing:-1.5px}
+.office{position:absolute;left:50px;right:50px;top:470px;height:1050px;border-radius:40px;
+  background:
+   repeating-linear-gradient(0deg, rgba(27,42,74,.06) 0 2px, transparent 2px 90px),
+   repeating-linear-gradient(90deg, rgba(27,42,74,.06) 0 2px, transparent 2px 90px),
+   #EBF2FA; box-shadow:0 30px 80px rgba(0,0,0,.35); overflow:hidden}
+.wall{position:absolute;left:0;right:0;top:0;height:120px;background:#D6E2F5;border-bottom:8px solid #C3D1E8}
+.window{position:absolute;top:22px;width:150px;height:76px;border-radius:10px;background:linear-gradient(180deg,#8FB4F0,#cfe0fb);border:6px solid #fff}
+.sign{position:absolute;top:30px;left:50%;transform:translateX(-50%);background:#1B2A4A;border-radius:14px;padding:10px 26px;display:flex;align-items:center;gap:12px;font-family:Sora;font-size:30px}
+.desk{position:absolute;width:290px;height:300px}
+.table{position:absolute;left:20px;right:20px;top:120px;height:110px;background:#fff;border-radius:16px;box-shadow:0 10px 0 #C3D1E8}
+.laptop{position:absolute;left:50%;top:132px;width:96px;height:62px;margin-left:-48px;background:#1B2A4A;border-radius:8px}
+.laptop::after{content:"";position:absolute;inset:8px;border-radius:4px;background:#2E6FDB;opacity:var(--glow,.6)}
+.bot{position:absolute;left:50%;top:40px;width:96px;height:96px;margin-left:-48px;border-radius:28px;background:var(--c);
+  box-shadow:inset 0 -10px 0 rgba(0,0,0,.12)}
+.bot::before{content:"";position:absolute;left:50%;top:-24px;width:6px;height:22px;margin-left:-3px;background:var(--c)}
+.bot::after{content:"";position:absolute;left:50%;top:-34px;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:#FFB020}
+.eyes{position:absolute;left:20px;right:20px;top:30px;height:22px;display:flex;justify-content:space-between}
+.eyes i{width:20px;height:20px;border-radius:50%;background:#fff;display:block}
+.name{position:absolute;left:0;right:0;top:246px;text-align:center;color:#1B2A4A;font-weight:700;font-size:27px}
+.bubble{position:absolute;left:-10px;right:-10px;top:-84px;background:#fff;color:#1B2A4A;border-radius:18px;padding:12px 14px;font-size:26px;font-weight:600;line-height:1.25;
+  box-shadow:0 8px 20px rgba(27,42,74,.18);text-align:center;opacity:0}
+.bubble b{color:#2E6FDB}
+.dock{position:absolute;left:50px;right:50px;bottom:150px;height:150px;border-radius:30px;background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.18);
+  display:flex;align-items:center;justify-content:space-between;padding:0 40px}
+.dock .n{font-family:Sora;font-size:64px;color:#8FB4F0}
+.dock .l{font-size:30px;color:#C3D1E8;line-height:1.2}
+.plant{position:absolute;width:60px;height:60px;border-radius:50%;background:#3BA776;box-shadow:0 0 0 12px #5BC08F inset}
+.cta{position:absolute;inset:0;background:#1B2A4A;display:flex;flex-direction:column;justify-content:center;padding:0 80px;gap:34px;opacity:0}
+.cta h2{font-family:Sora;font-size:84px;line-height:1.06;margin:0;letter-spacing:-1.5px}
+.cta p{font-size:42px;color:#C3D1E8;margin:0}
+.url{align-self:flex-start;background:#fff;color:#1B2A4A;border-radius:24px;padding:24px 38px;font-family:Sora;font-size:50px}
+.brand{position:absolute;bottom:60px;left:0;right:0;display:flex;justify-content:center;align-items:center;gap:16px;font-family:Sora;font-size:36px}
+</style></head><body>
+<div class="title"><span class="k">Administración de una PyME</span><h1>6 agentes de IA<br>trabajando por vos</h1></div>
+<div class="office" id="office">
+  <div class="wall"></div><div class="window" style="left:40px"></div><div class="window" style="right:40px"></div>
+  <div class="sign"><svg width="40" height="40" viewBox="0 0 40 40"><rect width="40" height="40" rx="10" fill="#fff"/><path d="M6 22 C10 12, 14 12, 18 20 S26 28, 30 18 S34 14, 35 16" fill="none" stroke="#2E6FDB" stroke-width="2.4" stroke-linecap="round"/><circle cx="11" cy="15.5" r="2.6" fill="#1B2A4A"/><circle cx="22" cy="25" r="2.6" fill="#1B2A4A"/><circle cx="31" cy="16.5" r="2.6" fill="#1B2A4A"/></svg>Oficina Neuronda</div>
+  <div class="plant" style="left:26px;top:980px"></div><div class="plant" style="right:26px;top:980px"></div>
+  <div id="desks"></div><div style="position:absolute;right:110px;bottom:28px;color:#4A5670;font-size:22px;font-weight:600">Ejemplo ilustrativo</div>
+</div>
+<div class="dock"><div class="l">Tareas resueltas<br>hoy por tus agentes</div><div class="n" id="cnt">0</div></div>
+<div class="brand"><svg width="54" height="54" viewBox="0 0 40 40"><rect width="40" height="40" rx="10" fill="#fff"/><path d="M6 22 C10 12, 14 12, 18 20 S26 28, 30 18 S34 14, 35 16" fill="none" stroke="#2E6FDB" stroke-width="2.4" stroke-linecap="round"/><circle cx="11" cy="15.5" r="2.6" fill="#1B2A4A"/><circle cx="22" cy="25" r="2.6" fill="#1B2A4A"/><circle cx="31" cy="16.5" r="2.6" fill="#1B2A4A"/></svg>Neuronda</div>
+<div class="cta" id="cta"><span class="url" style="font-size:34px;padding:12px 28px;background:#2E6FDB;color:#fff;border-radius:999px">Neuronda Controlling</span><h2>¿Querés tu propia oficina de agentes?</h2><p>Los armamos con tus planillas y sistemas, y los operamos con vos todos los meses.</p><span class="url">neuronda.com.ar</span><p>Link en la bio · @neuronda.ia</p></div>
+<script>
+const A=[
+ {n:"Agente de Caja",c:"#2E6FDB",x:30,y:220,m:["Proyecté la caja de <b>8 semanas</b>","Semana 3 justa: <b>te aviso</b>","Flujo actualizado ✔"]},
+ {n:"Agente de Cobranzas",c:"#4C8DF0",x:345,y:220,m:["Recordatorio a <b>12 clientes</b>","Cobré factura vencida ✔","Plan de cobro de la semana"]},
+ {n:"Agente de Facturación",c:"#7A5AF8",x:660,y:220,m:["<b>3 trabajos</b> sin facturar","Borradores listos ✔","Nada se <b>escapa</b>"]},
+ {n:"Agente de Costos",c:"#16A37F",x:30,y:640,m:["Margen por producto ✔","<b>2 precios</b> para revisar","Simulé la paritaria"]},
+ {n:"Agente de Presupuesto",c:"#E8730C",x:345,y:640,m:["Real vs. target del mes","Desvío en gastos: <b>+8%</b>","Plan de corrección ✔"]},
+ {n:"Agente de Reportes",c:"#D63F6B",x:660,y:640,m:["Informe para el dueño ✔","Semáforo de indicadores","Listo para la reunión"]},
+];
+const D=document.getElementById('desks');
+A.forEach((a,i)=>{D.insertAdjacentHTML('beforeend',`<div class="desk" style="left:${a.x}px;top:${a.y}px"><div class="bot" id="b${i}" style="--c:${a.c}"><div class="eyes"><i></i><i></i></div></div><div class="table"></div><div class="laptop" id="l${i}"></div><div class="name">${a.n}</div><div class="bubble" id="m${i}"></div></div>`)});
+window.render=function(t){
+  const f=(a,b)=>Math.max(0,Math.min(1,(t-a)/(b-a)));
+  document.getElementById('cta').style.opacity=f(15.2,15.8);
+  let done=0;
+  A.forEach((a,i)=>{
+    const start=1.2+i*0.35, period=3.9, local=t-start;
+    const b=document.getElementById('m'+i), bot=document.getElementById('b'+i), lap=document.getElementById('l'+i);
+    bot.style.transform=`translateY(${Math.sin(t*3+i)*4}px)`;
+    lap.style.setProperty('--glow', (0.45+0.4*Math.abs(Math.sin(t*4+i))).toFixed(2));
+    if(local<0){b.style.opacity=0;return;}
+    const k=Math.floor(local/period), ph=(local%period)/period;
+    b.innerHTML=a.m[k%a.m.length];
+    b.style.opacity = ph<0.12? ph/0.12 : ph>0.85? (1-ph)/0.15 : 1;
+    done += k*3 + (ph>0.5?2:1);
+  });
+  document.getElementById('cnt').textContent = t<1.2?0:Math.min(99,done+Math.floor(t*1.5));
+};
+render(0);
+</script></body></html>
