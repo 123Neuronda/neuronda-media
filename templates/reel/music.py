@@ -1,60 +1,80 @@
-"""Pista original lo-fi/corporativa para los Reels de Neuronda (sin samples de terceros).
-Uso: python3 music.py salida.wav segundos [semilla]"""
+"""Pista original para los Reels de Neuronda (sin samples de terceros).
+Uso: python3 music.py salida.wav segundos [semilla] [estilo]
+Estilo por defecto: energia (elegido por Carolina el 23/12/2026). Otros: piano, minimal.
+La semilla cambia la progresión de acordes para variar entre Reels."""
 import sys, wave, numpy as np
-out, dur = sys.argv[1], float(sys.argv[2]); seed = int(sys.argv[3]) if len(sys.argv) > 3 else 1
+out, dur = sys.argv[1], float(sys.argv[2])
+seed = int(sys.argv[3]) if len(sys.argv) > 3 else 1
+style = sys.argv[4] if len(sys.argv) > 4 else "energia"
 rng = np.random.default_rng(seed)
-sr = 44100; bpm = 96; beat = 60 / bpm; n = int(sr * dur)
-t = np.arange(n) / sr
-mix = np.zeros(n)
-def note(f): return 440 * 2 ** ((f - 69) / 12)
-# progresiones (acordes en MIDI), elegidas según la semilla
-progs = [[[57,60,64,67],[53,57,60,64],[48,52,55,59],[55,59,62,65]],
-         [[50,53,57,60],[55,59,62,65],[48,52,55,59],[45,48,52,55]],
-         [[52,55,59,62],[48,52,55,59],[53,57,60,64],[55,59,62,65]]]
-prog = progs[seed % len(progs)]
-bar = beat * 4
-def env(length, a=0.02, r=0.4):
-    k = np.ones(length); ai = int(a*sr); ri = int(r*sr)
-    k[:ai] = np.linspace(0, 1, ai); k[-ri:] *= np.linspace(1, 0, ri); return k
-# pads (acordes suaves)
-for i in range(int(dur / bar) + 1):
-    s = int(i * bar * sr); L = min(int(bar * sr), n - s)
-    if L <= 0: break
-    ch = prog[i % 4]; tt = np.arange(L) / sr; seg = np.zeros(L)
-    for m in ch:
-        f = note(m)
-        seg += 0.6*np.sin(2*np.pi*f*tt) + 0.2*np.sin(2*np.pi*2*f*tt+0.3) + 0.1*np.sin(2*np.pi*f*1.003*tt)
-    mix[s:s+L] += 0.05 * seg * env(L, 0.3, 0.6)
-    # bajo
-    fb = note(ch[0] - 12)
-    for b in (0, 2):
-        bs = s + int(b*beat*sr); bl = min(int(beat*1.6*sr), n - bs)
-        if bl > 0:
-            bt = np.arange(bl)/sr
-            mix[bs:bs+bl] += 0.16*np.sin(2*np.pi*fb*bt)*np.exp(-bt*2.5)
-    # arpegio
-    for k in range(8):
-        as_ = s + int(k*beat/2*sr); al = min(int(beat/2*sr), n - as_)
-        if al <= 0: continue
-        m = ch[[0,2,1,3,2,1,3,2][k]] + 12; at = np.arange(al)/sr
-        mix[as_:as_+al] += 0.045*np.sin(2*np.pi*note(m)*at)*np.exp(-at*6)
-# batería suave
-for i in range(int(dur / beat) + 1):
-    s = int(i*beat*sr)
-    if s >= n: break
-    L = min(int(0.25*sr), n - s); tt = np.arange(L)/sr
-    if i % 2 == 0:  # bombo
-        mix[s:s+L] += 0.35*np.sin(2*np.pi*(55+90*np.exp(-tt*40))*tt)*np.exp(-tt*12)
-    else:           # aplauso suave
-        mix[s:s+L] += 0.06*rng.standard_normal(L)*np.exp(-tt*25)
-    hs = s + int(beat/2*sr); hl = min(int(0.05*sr), n - hs)
-    if hl > 0: mix[hs:hs+hl] += 0.025*rng.standard_normal(hl)*np.exp(-np.arange(hl)/sr*80)
-# fade in/out y normalización
+sr = 44100; n = int(sr * dur); mix = np.zeros(n)
+def note(m): return 440 * 2 ** ((m - 69) / 12)
+def add(s, sig):
+    if s >= n: return
+    L = min(len(sig), n - s); mix[s:s+L] += sig[:L]
+def piano(m, length, vol):
+    t = np.arange(int(length*sr))/sr; f = note(m)
+    w = np.sin(2*np.pi*f*t) + 0.45*np.sin(2*np.pi*2*f*t) + 0.18*np.sin(2*np.pi*3*f*t) + 0.08*np.sin(2*np.pi*4.01*f*t)
+    e = np.exp(-t*2.8) * np.minimum(1, t/0.004)
+    return vol*w*e
+def pad(chord, length, vol):
+    t = np.arange(int(length*sr))/sr; s = np.zeros(len(t))
+    for m in chord:
+        f = note(m); s += np.sin(2*np.pi*f*t) + 0.3*np.sin(2*np.pi*f*1.004*t)
+    a = int(0.6*sr); r = int(0.8*sr); e = np.ones(len(t)); e[:a] = np.linspace(0,1,a); e[-r:] *= np.linspace(1,0,r)
+    return vol*s*e
+def kick(vol):
+    t = np.arange(int(0.25*sr))/sr
+    return vol*np.sin(2*np.pi*(50+80*np.exp(-t*40))*t)*np.exp(-t*14)
+def hat(vol):
+    L = int(0.04*sr); return vol*rng.standard_normal(L)*np.exp(-np.arange(L)/sr*90)
+
+if style == "piano":
+    bpm = 78; beat = 60/bpm; bar = 4*beat
+    prog = [[60,64,67,71],[57,60,64,67],[53,57,60,64],[55,59,62,65]]  # Cmaj7 Am7 Fmaj7 G7
+    for i in range(int(dur/bar)+1):
+        ch = prog[i%4]; s = int(i*bar*sr)
+        add(s, pad([m-12 for m in ch], bar+0.5, 0.025))
+        add(s, piano(ch[0]-24, bar, 0.12))
+        pat = [ch[1]+12, ch[2]+12, ch[3]+12, ch[2]+12, ch[1]+12, ch[0]+24, ch[3]+12, ch[2]+12]
+        for k, m in enumerate(pat):
+            add(s+int(k*beat/2*sr), piano(m, 1.6, 0.05 if k % 2 else 0.07))
+elif style == "energia":
+    bpm = 116; beat = 60/bpm; bar = 4*beat
+    progs = [[[57,60,64],[53,57,60],[48,52,55],[55,59,62]],   # Am F C G
+             [[48,52,55],[55,59,62],[57,60,64],[53,57,60]],   # C G Am F
+             [[50,53,57],[55,59,62],[48,52,55],[57,60,64]]]   # Dm G C Am
+    prog = progs[seed % len(progs)]
+    for i in range(int(dur/bar)+1):
+        ch = prog[i%4]; s = int(i*bar*sr)
+        add(s, pad(ch, bar+0.3, 0.03))
+        for b in range(4):
+            add(s+int(b*beat*sr), kick(0.32))
+            add(s+int((b+0.5)*beat*sr), hat(0.05))
+            if b % 2:
+                L = int(0.12*sr); add(s+int(b*beat*sr), 0.09*rng.standard_normal(L)*np.exp(-np.arange(L)/sr*30))
+        for k in range(8):
+            m = ch[[0,1,2,1,0,2,1,2][k]] + 12
+            add(s+int(k*beat/2*sr), piano(m, 0.35, 0.06))
+        fb = note(ch[0]-24); t = np.arange(int(beat*sr))/sr
+        for b in range(4): add(s+int(b*beat*sr), 0.14*np.sign(np.sin(2*np.pi*fb*t))*0.5*np.exp(-t*5))
+elif style == "minimal":
+    bpm = 90; beat = 60/bpm; bar = 4*beat
+    prog = [[50,57,62,65],[48,55,60,64],[46,53,58,62],[45,52,57,60]]
+    for i in range(int(dur/bar)+1):
+        ch = prog[i%4]; s = int(i*bar*sr)
+        add(s, pad(ch, bar+0.8, 0.035))
+        for b in range(4):
+            add(s+int(b*beat*sr), kick(0.12))
+        for k in range(4):
+            add(s+int(k*beat*sr), piano(ch[(k % 3)+1]+12, 1.2, 0.035))
+else:
+    sys.exit("estilo desconocido")
 fi = int(0.8*sr); fo = int(1.5*sr)
-mix[:fi] *= np.linspace(0, 1, fi); mix[-fo:] *= np.linspace(1, 0, fo)
-mix = mix / (np.max(np.abs(mix)) + 1e-9) * 0.7
+mix[:fi] *= np.linspace(0,1,fi); mix[-fo:] *= np.linspace(1,0,fo)
+mix = mix/(np.max(np.abs(mix))+1e-9)*0.7
 st = np.stack([mix, np.roll(mix, 220)], axis=1)
 with wave.open(out, "wb") as w:
     w.setnchannels(2); w.setsampwidth(2); w.setframerate(sr)
-    w.writeframes((st * 32767).astype(np.int16).tobytes())
+    w.writeframes((st*32767).astype(np.int16).tobytes())
 print(out)
