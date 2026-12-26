@@ -1,11 +1,11 @@
 """Pista original para los Reels de Neuronda (sin samples de terceros).
 Uso: python3 music.py salida.wav segundos [semilla] [estilo]
-Estilo por defecto: energia (elegido por Carolina el 23/12/2026). Otros: piano, minimal.
+Estilo por defecto: silencio (Carolina pidió Reels sin música el 26/12/2026). Otros, solo si ella lo pide: energia, piano, minimal.
 La semilla cambia la progresión de acordes para variar entre Reels."""
 import sys, wave, numpy as np
 out, dur = sys.argv[1], float(sys.argv[2])
 seed = int(sys.argv[3]) if len(sys.argv) > 3 else 1
-style = sys.argv[4] if len(sys.argv) > 4 else "energia"
+style = sys.argv[4] if len(sys.argv) > 4 else "silencio"
 rng = np.random.default_rng(seed)
 sr = 44100; n = int(sr * dur); mix = np.zeros(n)
 def note(m): return 440 * 2 ** ((m - 69) / 12)
@@ -29,7 +29,9 @@ def kick(vol):
 def hat(vol):
     L = int(0.04*sr); return vol*rng.standard_normal(L)*np.exp(-np.arange(L)/sr*90)
 
-if style == "piano":
+if style == "silencio":
+    pass
+elif style == "piano":
     bpm = 78; beat = 60/bpm; bar = 4*beat
     prog = [[60,64,67,71],[57,60,64,67],[53,57,60,64],[55,59,62,65]]  # Cmaj7 Am7 Fmaj7 G7
     for i in range(int(dur/bar)+1):
@@ -72,7 +74,7 @@ else:
     sys.exit("estilo desconocido")
 fi = int(0.8*sr); fo = int(1.5*sr)
 mix[:fi] *= np.linspace(0,1,fi); mix[-fo:] *= np.linspace(1,0,fo)
-mix = mix/(np.max(np.abs(mix))+1e-9)*0.7
+mix = mix/(np.max(np.abs(mix))+1e-9)*0.7 if np.max(np.abs(mix)) > 0 else mix
 st = np.stack([mix, np.roll(mix, 220)], axis=1)
 with wave.open(out, "wb") as w:
     w.setnchannels(2); w.setsampwidth(2); w.setframerate(sr)
